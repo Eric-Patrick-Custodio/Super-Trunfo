@@ -1,24 +1,22 @@
-# Super Trunfo — Projeto de Algoritmos e Programação
+# Super Trunfo
 
-Projeto desenvolvido durante o 1º semestre de Ciência da Computação da Universidade Presbiteriana Mackenzie, como atividade acadêmica da disciplina de programação.
+Projeto desenvolvido durante o 1º semestre de Ciência da Computação da Universidade Presbiteriana Mackenzie.
 
-O projeto consiste no desenvolvimento de um jogo de Super Trunfo em Python, no qual os jogadores disputam cartas de diferentes categorias, comparando seus atributos para conquistar as cartas do adversário e vencer a partida.
+O trabalho consiste na criação de um jogo de Super Trunfo utilizando Python. A proposta é permitir que dois jogadores, ou um jogador contra o computador, disputem partidas comparando os atributos de diferentes cartas.
 
 Sobre o projeto
 
-O Super Trunfo é um jogo de cartas baseado na comparação de atributos. A cada rodada, os jogadores apresentam suas cartas e comparam um atributo escolhido. Quem possuir o maior valor conquista as cartas da rodada.
+O jogo funciona por meio de rodadas, nas quais cada jogador utiliza uma carta e escolhe um atributo para comparar com a carta do adversário. Quem tiver o maior valor naquele atributo vence a rodada e fica com as duas cartas.
 
-O jogo foi desenvolvido em Python, utilizando conceitos fundamentais de programação, como funções, estruturas condicionais, estruturas de repetição, listas, dicionários e manipulação de arquivos.
+O projeto conta com diferentes temas de cartas, um modo de jogo contra o computador, um modo multiplayer e um sistema de ranking para acompanhar os resultados dos jogadores.
 
 Funcionalidades
 
-O programa possui as seguintes funcionalidades:
-
-Single Player: permite jogar contra o computador (CPU), que escolhe automaticamente o atributo com base na comparação dos valores das cartas.
+Single Player: permite jogar contra o computador, que escolhe automaticamente o atributo que considera mais vantajoso para sua carta.
 
 Multiplayer: permite que dois jogadores disputem uma partida.
 
-Temas variados: oferece quatro categorias de cartas:
+Escolha de temas: o jogador pode escolher entre quatro categorias:
 
 Super Carros;
 
@@ -28,33 +26,33 @@ Pokémon;
 
 Heróis.
 
-Distribuição aleatória: as cartas são embaralhadas e distribuídas entre os jogadores.
+Cartas aleatórias: as cartas são embaralhadas e distribuídas entre os jogadores no início da partida.
 
-Sistema de rodadas: os jogadores comparam os atributos das cartas para determinar quem vence cada rodada.
+Sistema de rodadas: os atributos das cartas são comparados para definir o vencedor de cada rodada.
 
-Sistema de empates: em caso de empate, as cartas são armazenadas em um monte de espera e entregues ao próximo vencedor.
+Sistema de empate: quando os jogadores possuem valores iguais, as cartas ficam armazenadas em um monte de espera até que alguém vença uma rodada.
 
-Ranking: registra e apresenta o número de vitórias e derrotas dos jogadores, organizando-os de acordo com o total de vitórias.
+Ranking: registra as vitórias e derrotas dos participantes e organiza os jogadores de acordo com o número de vitórias.
 
-Histórico de partidas: armazena informações sobre as partidas realizadas, incluindo modo de jogo, tema, participantes, vencedor e quantidade de rodadas.
+Histórico: salva informações das partidas, como os jogadores, o tema escolhido, o vencedor e a quantidade de rodadas.
 
 Tecnologias utilizadas
 
 Python 3
 
-Biblioteca random: utilizada para embaralhar e distribuir as cartas e definir quem começa a partida.
+Biblioteca random
 
-Biblioteca os: utilizada para verificar a existência dos arquivos necessários.
+Biblioteca os
 
-Arquivos .txt: utilizados para armazenar os temas, as cartas, o ranking e o histórico das partidas.
+Arquivos de texto (.txt) para armazenamento de informações.
 
-Estrutura dos arquivos
+Organização do projeto
 
-O projeto utiliza os seguintes arquivos:
+A estrutura do repositório é a seguinte:
 
 Super-Trunfo/
 │
-├── Alg_1.py
+├── super_trunfo.py
 │
 ├── temas.txt
 ├── carros.txt
@@ -63,91 +61,70 @@ Super-Trunfo/
 ├── herois.txt
 │
 ├── ranking.txt
-└── historico.txt
+├── historico.txt
+│
+└── README.md
 
-Descrição dos arquivos:
+Os arquivos de texto são utilizados para armazenar os temas, os dados das cartas, o ranking e o histórico das partidas.
 
-Arquivo
+Os arquivos iniciais são criados automaticamente pelo programa quando ele é executado, caso ainda não existam.
 
-Função
+Como executar o projeto
 
-Alg_1.py
+Para executar o jogo, é necessário ter o Python 3 instalado no computador.
 
-Código principal do jogo.
-
-temas.txt
-
-Armazena os temas disponíveis.
-
-carros.txt
-
-Contém os dados das cartas de carros.
-
-animais.txt
-
-Contém os dados das cartas de animais.
-
-pokemon.txt
-
-Contém os dados das cartas de Pokémon.
-
-herois.txt
-
-Contém os dados das cartas de heróis.
-
-ranking.txt
-
-Armazena as vitórias e derrotas dos jogadores.
-
-historico.txt
-
-Registra as partidas realizadas.
-
-Os arquivos de dados são criados automaticamente pelo programa quando necessário, incluindo os arquivos iniciais de cartas e temas.
-
-Como executar
-
-1. Certifique-se de ter o Python 3 instalado em seu computador.
-
-2. Faça o download ou clone este repositório:
+1. Clone o repositório:
 
 git clone URL_DO_REPOSITORIO
 
-3. Entre na pasta do projeto:
+2. Entre na pasta do projeto:
 
 cd Super-Trunfo
 
-4. Execute o programa:
+3. Execute o programa:
 
-python Alg_1.py
+python super_trunfo.py
 
-O menu principal será exibido no terminal, permitindo escolher entre jogar contra a CPU, jogar com outro participante, consultar o ranking ou sair do programa.
+Após a execução, o menu principal será exibido no terminal com as seguintes opções:
 
-Conceitos de programação aplicados
+Single Player;
 
-Durante o desenvolvimento, foram utilizados conceitos fundamentais aprendidos ao longo do primeiro semestre:
+Multiplayer;
 
-Funções: organização do código em blocos de responsabilidades específicas.
+Ver Ranking;
 
-Listas e dicionários: armazenamento e manipulação das cartas e dos dados dos jogadores.
+Sair.
 
-Estruturas condicionais: definição dos vencedores das rodadas e controle das opções do menu.
+Basta escolher a opção desejada e seguir as instruções apresentadas pelo programa.
 
-Estruturas de repetição: execução das partidas e validação das escolhas dos jogadores.
+Conceitos de programação utilizados
 
-Manipulação de arquivos: leitura e gravação de informações em arquivos .txt.
+Durante o desenvolvimento do projeto, foram colocados em prática alguns dos principais conceitos aprendidos na disciplina:
 
-Bibliotecas: utilização de recursos nativos do Python para operações aleatórias e gerenciamento de arquivos.
+Criação e utilização de funções;
 
-Algoritmos de ordenação: implementação do Selection Sort para organizar o ranking de jogadores pelo número de vitórias.
+Listas e dicionários;
 
-Objetivo acadêmico
+Estruturas condicionais (if, elif e else);
 
-O principal objetivo do projeto foi aplicar, na prática, os conhecimentos adquiridos durante o primeiro semestre da graduação, desenvolvendo um programa funcional e organizado.
+Estruturas de repetição (for e while);
 
-Além disso, o trabalho permitiu exercitar o raciocínio lógico, a resolução de problemas, a divisão de funcionalidades em funções e o trabalho em equipe.
+Manipulação e leitura de arquivos;
+
+Utilização de bibliotecas;
+
+Organização e ordenação de dados.
+
+Também foi desenvolvido um algoritmo de ordenação para organizar o ranking dos jogadores de acordo com suas vitórias.
+
+Objetivo do trabalho
+
+O objetivo principal foi desenvolver um programa utilizando os conhecimentos adquiridos durante o primeiro semestre da faculdade.
+
+Ao longo do desenvolvimento, foi possível praticar lógica de programação, trabalhar com diferentes estruturas de dados, organizar o código em funções e entender melhor como desenvolver um programa com diferentes funcionalidades.
 
 Universidade Presbiteriana Mackenzie
+
 Ciência da Computação — 1º Semestre
 
 Projeto acadêmico desenvolvido para fins educacionais.
