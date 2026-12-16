@@ -1,0 +1,393 @@
+import random
+import os
+
+ARQUIVO_TEMAS = "temas.txt"
+ARQUIVO_RANKING = "ranking.txt"
+ARQUIVO_HISTORICO = "historico.txt"
+
+
+def garantir_arquivos_iniciais():
+    with open(ARQUIVO_TEMAS, "w", encoding="utf-8") as f:
+        f.write("1;Super Carros;carros.txt\n")
+        f.write("2;Animais;animais.txt\n")
+        f.write("3;Pokemon;pokemon.txt\n")
+        f.write("4;Herois;herois.txt\n")
+
+    if not os.path.exists("carros.txt"):
+        with open("carros.txt", "w", encoding="utf-8") as f:
+            f.write("Nome;Velocidade (km/h);Tanque (litros);Ano\n")
+            f.write("Ferrari F40;324;120;1987\n")
+            f.write("Lamborghini Aventador;350;90;2011\n")
+            f.write("BYD Song Plus;170;60;2023\n")
+            f.write("Toyota Yaris Cross;175;36;2024\n")
+
+    if not os.path.exists("animais.txt"):
+        with open("animais.txt", "w", encoding="utf-8") as f:
+            f.write("Nome;Velocidade (km/h);Peso (kg);Longevidade (anos)\n")
+            f.write("Guepardo;110;60;12\n")
+            f.write("Elefante Africano;40;5000;65\n")
+            f.write("Falcao Peregrino;300;1;15\n")
+            f.write("Tartaruga Gigante;5;250;120\n")
+
+    if not os.path.exists("pokemon.txt"):
+        with open("pokemon.txt", "w", encoding="utf-8") as f:
+            f.write("Nome;Ataque;Defesa;Velocidade\n")
+            f.write("Charizard;84;78;100\n")
+            f.write("Blastoise;83;100;78\n")
+            f.write("Venusaur;82;83;80\n")
+            f.write("Pikachu;55;40;90\n")
+
+    if not os.path.exists("herois.txt"):
+        with open("herois.txt", "w", encoding="utf-8") as f:
+            f.write("Nome;Forca;Agilidade;Inteligencia\n")
+            f.write("Homem de Ferro;75;70;95\n")
+            f.write("Capitão America;80;85;75\n")
+            f.write("Thor;100;80;70\n")
+            f.write("Batman;60;85;100\n")
+
+    if not os.path.exists(ARQUIVO_RANKING):
+        open(ARQUIVO_RANKING, "w", encoding="utf-8").close()
+
+    if not os.path.exists(ARQUIVO_HISTORICO):
+        open(ARQUIVO_HISTORICO, "w", encoding="utf-8").close()
+
+
+def carregar_temas():
+    temas = []
+    if not os.path.exists(ARQUIVO_TEMAS):
+        return temas
+
+    arq = open(ARQUIVO_TEMAS, "r", encoding="utf-8")
+    for linha in arq:
+        linha = linha.strip()
+        if linha != "":
+            partes = linha.split(";")
+            if len(partes) >= 3:
+                temas.append([partes[0].strip(), partes[1], partes[2].strip()])
+    arq.close()
+    return temas
+
+
+def carregar_baralho(nome_arquivo):
+    baralho = []
+    if not os.path.exists(nome_arquivo):
+        return baralho
+
+    with open(nome_arquivo, "r", encoding="utf-8") as arq:
+        linhas = []
+        for linha in arq:
+            if linha.strip() != "":
+                linhas.append(linha.strip())
+
+    if len(linhas) < 2:
+        return baralho
+
+    cabecalho = linhas[0].split(";")
+    for i in range(1, len(linhas)):
+        valores = linhas[i].split(";")
+        if len(valores) == len(cabecalho):
+            carta = {}
+            carta["Nome"] = valores[0].strip()
+            for j in range(1, len(cabecalho)):
+                atr = cabecalho[j].strip()
+                val_txt = valores[j].strip()
+                try:
+                    carta[atr] = int(val_txt)
+                except ValueError:
+                    carta[atr] = float(val_txt)
+            baralho.append(carta)
+
+    return baralho
+
+
+def obter_atributos(carta):
+    atributos = []
+    for chave in carta:
+        if chave != "Nome":
+            atributos.append(chave)
+    return atributos
+
+
+def distribuir_cartas(baralho):
+    copia = baralho[:]
+    random.shuffle(copia)
+    maos = [[], []]
+    for i in range(len(copia)):
+        if i % 2 == 0:
+            maos[0].append(copia[i])
+        else:
+            maos[1].append(copia[i])
+    return maos
+
+
+def exibir_carta(carta, jogador_nome):
+    print("\n--- Carta no topo (" + jogador_nome + ") ---")
+    print("Nome: " + str(carta["Nome"]))
+    atributos = obter_atributos(carta)
+    for i in range(len(atributos)):
+        atr = atributos[i]
+        print(str(i + 1) + " - " + atr + ": " + str(carta[atr]))
+
+
+def escolher_atributo_cpu(carta_cpu, baralho_completo):
+    atributos = obter_atributos(carta_cpu)
+    melhor_atr = atributos[0]
+    maior_razao = -999999.0
+
+    for atr in atributos:
+        val_cpu = carta_cpu[atr]
+        soma = 0.0
+        cont = 0
+        for c in baralho_completo:
+            if atr in c:
+                soma += c[atr]
+                cont += 1
+        if cont > 0:
+            media = soma / cont
+        else:
+            media = 1.0
+
+        if media != 0:
+            razao = val_cpu / media
+        else:
+            razao = val_cpu
+
+        if razao > maior_razao:
+            maior_razao = razao
+            melhor_atr = atr
+
+    return melhor_atr
+
+
+def carregar_ranking():
+    ranking = []
+    if not os.path.exists(ARQUIVO_RANKING):
+        return ranking
+
+    with open(ARQUIVO_RANKING, "r", encoding="utf-8") as arq:
+        for linha in arq:
+            linha = linha.strip()
+            if linha != "":
+                partes = linha.split(";")
+                if len(partes) == 3:
+                    ranking.append([partes[0], int(partes[1]), int(partes[2])])
+    return ranking
+
+
+def salvar_ranking(ranking):
+    with open(ARQUIVO_RANKING, "w", encoding="utf-8") as arq:
+        for item in ranking:
+            arq.write(item[0] + ";" + str(item[1]) + ";" + str(item[2]) + "\n")
+
+
+def buscar_jogador_ranking(ranking, nome_procurado):
+    for i in range(len(ranking)):
+        if ranking[i][0].lower() == nome_procurado.lower():
+            return i
+    return -1
+
+
+def atualizar_ranking(vencedor_nome, perdedor_nome):
+    if vencedor_nome == "CPU" and perdedor_nome == "CPU":
+        return
+    ranking = carregar_ranking()
+
+    if vencedor_nome != "CPU":
+        pos_v = buscar_jogador_ranking(ranking, vencedor_nome)
+        if pos_v != -1:
+            ranking[pos_v][1] += 1
+        else:
+            ranking.append([vencedor_nome, 1, 0])
+
+    if perdedor_nome != "CPU":
+        pos_p = buscar_jogador_ranking(ranking, perdedor_nome)
+        if pos_p != -1:
+            ranking[pos_p][2] += 1
+        else:
+            ranking.append([perdedor_nome, 0, 1])
+
+    salvar_ranking(ranking)
+
+
+def ordenar_ranking_por_vitorias(ranking):
+    lista = ranking[:]
+    n = len(lista)
+    for i in range(n):
+        idx_maior = i
+        for j in range(i + 1, n):
+            if lista[j][1] > lista[idx_maior][1]:
+                idx_maior = j
+        temp = lista[i]
+        lista[i] = lista[idx_maior]
+        lista[idx_maior] = temp
+    return lista
+
+
+def exibir_ranking():
+    ranking = carregar_ranking()
+    if len(ranking) == 0:
+        print("\nAinda nao ha registros no ranking.")
+        return
+
+    ordenado = ordenar_ranking_por_vitorias(ranking)
+    print("\n=== RANKING DE JOGADORES ===")
+    for i in range(len(ordenado)):
+        nome, vit, der = ordenado[i]
+        print(str(i + 1) + ". " + nome + " | Vitorias: " + str(vit) + " | Derrotas: " + str(der))
+
+
+def registrar_historico(modo, tema_nome, nome_j1, nome_j2, vencedor_texto, rodadas):
+    with open(ARQUIVO_HISTORICO, "a", encoding="utf-8") as arq:
+        arq.write(
+            modo + " | Tema: " + tema_nome.strip() +
+            " | " + nome_j1 + " vs " + nome_j2 +
+            " | Vencedor: " + vencedor_texto +
+            " | Rodadas: " + str(rodadas) + "\n"
+        )
+
+
+def jogar_partida(modo):
+    temas = carregar_temas()
+    if len(temas) == 0:
+        print("Nenhum tema encontrado em " + ARQUIVO_TEMAS)
+        return
+
+    print("\nEscolha o tema:")
+    for t in temas:
+        print("(" + t[0] + ") " + t[1].strip())
+
+    escolha_tema = input("Opcao do tema: ").strip()
+    tema_selecionado = None
+    for t in temas:
+        if t[0] == escolha_tema:
+            tema_selecionado = t
+            break
+
+    if tema_selecionado is None:
+        print("Tema invalido.")
+        return
+
+    baralho = carregar_baralho(tema_selecionado[2])
+    if len(baralho) < 2:
+        print("Baralho vazio ou com poucas cartas no arquivo " + tema_selecionado[2])
+        return
+
+    nome_j1 = input("Nome do Jogador 1: ").strip()
+    if nome_j1 == "":
+        nome_j1 = "Jogador 1"
+
+    if modo == "Single Player":
+        nome_j2 = "CPU"
+    else:
+        nome_j2 = input("Nome do Jogador 2: ").strip()
+        if nome_j2 == "":
+            nome_j2 = "Jogador 2"
+
+    maos = distribuir_cartas(baralho)
+    monte_espera = []
+    vez = random.randint(0, 1)
+    rodadas = 0
+
+    print("\nComeca a partida! Quem inicia e: " + (nome_j1 if vez == 0 else nome_j2))
+
+    while len(maos[0]) > 0 and len(maos[1]) > 0:
+        rodadas += 1
+        c1 = maos[0].pop(0)
+        c2 = maos[1].pop(0)
+
+        if vez == 0:
+            nome_atual = nome_j1
+            carta_atual = c1
+        else:
+            nome_atual = nome_j2
+            carta_atual = c2
+
+        atributos = obter_atributos(carta_atual)
+
+        print("\n--- Rodada " + str(rodadas) + " ---")
+        print("Cartas na mao -> " + nome_j1 + ": " + str(len(maos[0]) + 1) +
+              " | " + nome_j2 + ": " + str(len(maos[1]) + 1))
+
+        if vez == 1 and modo == "Single Player":
+            exibir_carta(c2, nome_j2)
+            atr_escolhido = escolher_atributo_cpu(c2, baralho)
+            print("CPU escolheu o atributo: " + atr_escolhido)
+        else:
+            exibir_carta(carta_atual, nome_atual)
+            while True:
+                opc = input("Escolha o numero do atributo: ").strip()
+                if opc.isdigit():
+                    idx = int(opc) - 1
+                    if 0 <= idx < len(atributos):
+                        atr_escolhido = atributos[idx]
+                        break
+                print("Opcao invalida, tente novamente.")
+
+        v1 = c1[atr_escolhido]
+        v2 = c2[atr_escolhido]
+        print(nome_j1 + " (" + c1["Nome"] + " - " + atr_escolhido + "): " + str(v1))
+        print(nome_j2 + " (" + c2["Nome"] + " - " + atr_escolhido + "): " + str(v2))
+
+        if v1 > v2:
+            print("Vencedor da rodada: " + nome_j1)
+            maos[0].append(c1)
+            maos[0].append(c2)
+            for esp in monte_espera:
+                maos[0].append(esp)
+            monte_espera = []
+            vez = 0
+        elif v2 > v1:
+            print("Vencedor da rodada: " + nome_j2)
+            maos[1].append(c1)
+            maos[1].append(c2)
+            for esp in monte_espera:
+                maos[1].append(esp)
+            monte_espera = []
+            vez = 1
+        else:
+            print("Empate na rodada! Cartas enviadas para o monte de espera.")
+            monte_espera.append(c1)
+            monte_espera.append(c2)
+
+    if len(maos[0]) == 0 and len(maos[1]) == 0:
+        print("\nPartida terminou em EMPATE sem cartas restantes!")
+        registrar_historico(modo, tema_selecionado[1], nome_j1, nome_j2, "Empate", rodadas)
+    elif len(maos[1]) == 0:
+        for esp in monte_espera:
+            maos[0].append(esp)
+        print("\nVENCEDOR ABSOLUTO: " + nome_j1 + "!")
+        atualizar_ranking(nome_j1, nome_j2)
+        registrar_historico(modo, tema_selecionado[1], nome_j1, nome_j2, nome_j1, rodadas)
+    else:
+        for esp in monte_espera:
+            maos[1].append(esp)
+        print("\nVENCEDOR ABSOLUTO: " + nome_j2 + "!")
+        atualizar_ranking(nome_j2, nome_j1)
+        registrar_historico(modo, tema_selecionado[1], nome_j1, nome_j2, nome_j2, rodadas)
+
+
+def menu_principal():
+    garantir_arquivos_iniciais()
+    while True:
+        print("\n=== SUPER TRUNFO ===")
+        print("(1) Single Player")
+        print("(2) Multiplayer")
+        print("(3) Ver Ranking")
+        print("(4) Sair")
+        op = input("Escolha uma opcao: ").strip()
+
+        if op == "1":
+            jogar_partida("Single Player")
+        elif op == "2":
+            jogar_partida("Multiplayer")
+        elif op == "3":
+            exibir_ranking()
+        elif op == "4":
+            print("Saindo...")
+            break
+        else:
+            print("Opcao invalida.")
+
+
+if __name__ == "__main__":
+    menu_principal()
